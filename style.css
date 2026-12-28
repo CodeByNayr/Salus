@@ -304,3 +304,16 @@ body.printing>*:not(#printarea){display:none!important}
 body.printing #printarea{display:block}
 #printarea .cert{width:210mm;height:296.5mm;margin:0;border:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* v1.17: laptop and desktop top nav, 3 to 4 doctor cards per row */
+@media(min-width:1024px){
+header{padding:12px 28px}
+#topnav{margin:0 40px 0 auto;flex-wrap:nowrap;gap:8px}
+#topnav button{background:transparent;color:#06479e;border-color:transparent;white-space:nowrap}
+#topnav button:hover{background:#12b5ea22}
+#topnav button.on{background:#0760d1;color:#fff}
+#who{gap:12px}
+main:has(.dgrid){max-width:1480px;padding:0 24px}
+.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1360px){.dgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}

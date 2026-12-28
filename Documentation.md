@@ -67,3 +67,6 @@ Version 1.04: Salus is now for online medical sessions only (video or audio), wi
 - Limits: the certificate confirms the consultation only (no diagnosis or rest days), has no handwritten signature or license number, and its reference code cannot be verified by third parties without a server. Letters outside the Latin alphabet may print as "?".
 
 - Certificate design refresh: two-colour (deep blue and cyan) curved borders at the top and bottom, centered Salus logo, no table or extra rules, and detailed paragraph wording with the doctor, specialty, date, time, session type, certificate number and reference code. The single signature line remains.
+
+
+Version 1.17: On laptop and desktop (1024px and wider), the section tabs (Find doctors, My sessions, Medical records, and the doctor equivalents) moved to the top bar beside the notification and settings icons, with space between. Available doctors now shows 3 cards per row, or 4 from 1360px wide. Phone and tablet layouts are unchanged.
