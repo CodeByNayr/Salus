@@ -150,7 +150,7 @@ main{max-width:1040px}
 .page-h{text-align:center;margin:8px 0 18px}
 .page-h h2{font-size:28px;margin:0 0 4px;letter-spacing:-.01em}
 .page-h p{margin:0;color:var(--mu)}
-.fbar{max-width:860px;margin-left:auto;margin-right:auto}
+.fbar{width:100%}
 .fbar-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 .fbar-h h3{margin:0}.fbar-h .ghost{color:var(--pr)}
 .fgrid{grid-template-columns:1fr 1fr;align-items:end}
@@ -313,7 +313,7 @@ header{padding:12px 28px}
 #topnav button:hover{background:#12b5ea22}
 #topnav button.on{background:#0760d1;color:#fff}
 #who{gap:12px}
-main:has(.dgrid){max-width:1480px;padding:0 24px}
+main:has(.fbar){max-width:1480px;padding:0 24px}
 .dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(min-width:1360px){.dgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -353,3 +353,9 @@ header{position:sticky;top:0;z-index:10;padding-top:calc(12px + env(safe-area-in
 #totop.show{opacity:1;visibility:visible;transform:none}
 body.authing #totop{display:none}
 @media(prefers-reduced-motion:reduce){#totop{transition:none}}
+
+/* v1.20: Filter doctors is as wide as the doctor cards; on laptop and desktop all filters fit in one row */
+@media(min-width:1024px){
+.fgrid{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,2fr) repeat(2,minmax(0,1.4fr))}
+.fgrid .pk:has(input[name=concern]){grid-column:auto}
+}

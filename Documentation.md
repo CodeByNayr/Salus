@@ -74,3 +74,5 @@ Version 1.17: On laptop and desktop (1024px and wider), the section tabs (Find d
 Version 1.18: Doctor cards in Available doctors stay the same size with long names. The name uses the full card width, is limited to 2 lines with smaller text for long names (hover to see the full name), the specialty has its own row, and the fee sits beside the rating.
 
 Version 1.19: The top navigation stays fixed while scrolling (on phones and tablets the section tabs stick just below the header). A scroll-to-top button appears at the bottom right after scrolling down.
+
+Version 1.20: The Filter doctors panel is now the same width as the Available doctors cards. On laptop and desktop (1024px and wider), all five filters sit in one row.
