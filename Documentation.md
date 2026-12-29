@@ -70,3 +70,5 @@ Version 1.04: Salus is now for online medical sessions only (video or audio), wi
 
 
 Version 1.17: On laptop and desktop (1024px and wider), the section tabs (Find doctors, My sessions, Medical records, and the doctor equivalents) moved to the top bar beside the notification and settings icons, with space between. Available doctors now shows 3 cards per row, or 4 from 1360px wide. Phone and tablet layouts are unchanged.
+
+Version 1.18: Doctor cards in Available doctors stay the same size with long names. The name uses the full card width, is limited to 2 lines with smaller text for long names (hover to see the full name), the specialty has its own row, and the fee sits beside the rating.

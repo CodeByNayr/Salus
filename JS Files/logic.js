@@ -201,8 +201,8 @@ const rsNote=a=>{if(!a.resched||!['Pending','Confirmed'].includes(a.status))retu
  return `<div class="fu-note">Rescheduled from ${when(r.date,r.time)}${a.status==='Pending'?(mine?', waiting for a reply':', waiting for your reply'):''}${r.note?`<div class="mu">Reason: ${esc(r.note)}</div>`:''}</div>`};
 const myRatings=()=>`<div class="card"><h3>My ratings</h3><div class="rsum">${ratingLine(S.user.id)}</div>${revList(S.user.id,10,' open')}</div>`;
 function docCard({d,slots}){const cfg={t:'slot',title:'Choose a schedule',slots:slots.map(x=>[x.id,x.date,x.time])};
- return `<article class="doc"><div class="doc-top"><div class="av" aria-hidden="true">${esc((d.first[0]||'')+(d.last[0]||''))}</div><div class="di"><div class="dn"><h4>${name(d)}</h4>${favBtn(d)}</div><span class="chip">${specHtml(d.spec)}</span> ${ratingLine(d.id)}</div><div class="fee"><b>${peso(d.fee)}</b><small>per session</small></div></div>
-${revList(d.id)}
+ return `<article class="doc"><div class="doc-top"><div class="av" aria-hidden="true">${esc((d.first[0]||'')+(d.last[0]||''))}</div><div class="di"><div class="dn"><h4${(d.first+d.last).length>20?' class="long"':''} title="${name(d)}">${name(d)}</h4>${favBtn(d)}</div><div class="dmeta"><span class="chip">${specHtml(d.spec)}</span>${ratingLine(d.id)}</div></div><div class="fee"><b>${peso(d.fee)}</b><small>per session</small></div></div>
+${revList(d.id)||'<div class="revs revs-none" aria-hidden="true">No reviews</div>'}
 ${slots.length?`<div class="mu next">Next available: <b>${when(slots[0].date,slots[0].time)}</b> · ${slots.length} open slot${slots.length>1?'s':''}</div>
 <form data-f="book" class="bk"><input type="hidden" name="doc" value="${d.id}">${pk('Schedule','slot',slots[0].id,cfg)}<label for="r-${d.id}">Reason for consultation</label><textarea id="r-${d.id}" name="reason" rows="2" required placeholder="Describe your symptoms or concern"></textarea>${pk('Session type','mode','video',MODE)}<button class="full">Book online session</button></form>`:'<div class="mu next">No open schedules right now. Check again later.</div>'}</article>`}
 function docList(){const f=S.flt,now=nowKey();

@@ -317,3 +317,29 @@ main:has(.dgrid){max-width:1480px;padding:0 24px}
 .dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(min-width:1360px){.dgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* v1.18: doctor cards keep the same size however long the name or specialty is */
+.doc-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av name name" "av meta fee";column-gap:12px;row-gap:4px}
+.doc-top .av{grid-area:av}.doc-top .di{display:contents}
+.doc-top .dn{grid-area:name;min-width:0;margin:0;justify-content:space-between}
+.doc-top .fee{grid-area:fee;align-self:end}
+.dmeta{grid-area:meta;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px}
+.doc .dn h4{flex:1;font-size:17px;line-height:1.25;height:2.5em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;align-content:center;overflow:hidden}
+.doc .dn h4.long{font-size:14.5px;height:2.95em;line-height:1.25}
+.dmeta .chip{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc .revs-none{color:var(--mu);font-size:14px;font-weight:600;visibility:hidden}
+.doc .revs summary,.doc .revs-none{line-height:20px}
+.doc .next{min-height:calc(3em + 18px);line-height:1.5}
+.doc .bk,.doc>.next:last-child{margin-top:auto}
+/* specialty gets its own full-width row; rating sits beside the fee */
+.doc-top{grid-template-areas:"av name name" "av spec spec" "av rate fee"}
+.dmeta{display:contents}
+.dmeta .chip{grid-area:spec;justify-self:start}
+.dmeta .rate{grid-area:rate;align-self:center;justify-self:start}
+.doc-top .fee{align-self:center;white-space:nowrap}
+.doc-top .fee b,.doc-top .fee small{display:inline}.doc-top .fee small{margin-left:4px}
+.doc .dn h4,.doc .dn h4.long{height:44px}
+.dmeta .chip{height:24px;line-height:18px}
+.dmeta .chip svg{width:14px;height:14px;vertical-align:-2px}
+.dmeta .rate{height:22px}
+.doc .dn h4,.doc .dn h4.long{line-height:22px}
