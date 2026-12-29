@@ -155,7 +155,12 @@ const wide=matchMedia('(min-width:1024px)');
 function placeTabs(){const t=document.querySelector('.tabs');if(!t)return;
  if(wide.matches){t.id='topnav';$('#who').before(t)}else{t.removeAttribute('id');$('#app').prepend(t)}}
 wide.addEventListener('change',placeTabs);
-function render(){const u=S.user;$('#who').innerHTML=u?`<button class="ghost sm" data-act="settings" aria-haspopup="dialog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>`:'';$('#topnav')?.remove();$('#app').innerHTML=u?dash():auth();document.body.classList.toggle('authing',!u);placeTabs();scrollTo(0,0)}
+/* v1.19: keep the sticky offsets matched to the bar heights, and show the scroll-to-top button after scrolling down */
+const stickH=()=>{const r=document.documentElement.style,t=$('#app>.tabs');r.setProperty('--navh',$('header').offsetHeight+'px');r.setProperty('--tabh',(t?t.offsetHeight:0)+'px')};
+new ResizeObserver(stickH).observe($('header'));wide.addEventListener('change',()=>setTimeout(stickH));
+addEventListener('scroll',()=>$('#totop').classList.toggle('show',scrollY>400),{passive:true});
+$('#totop').addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+function render(){const u=S.user;$('#who').innerHTML=u?`<button class="ghost sm" data-act="settings" aria-haspopup="dialog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>`:'';$('#topnav')?.remove();$('#app').innerHTML=u?dash():auth();document.body.classList.toggle('authing',!u);placeTabs();stickH();scrollTo(0,0)}
 const fld=(l,n,t,x='')=>`<label for="f-${n}">${l}</label><input id="f-${n}" name="${n}" type="${t}" required ${x}>`;
 const pwf=(l,n,x)=>`<label for="f-${n}">${l}</label><div class="pw"><input id="f-${n}" name="${n}" type="password" required ${x}><button type="button" data-act="eye" data-v="f-${n}" aria-pressed="false">Show</button></div>`;
 const newPw=l=>pwf(l,'pw','minlength="6" autocomplete="new-password"')+'<div class="meter"><i></i></div><div class="mu" id="hint">Use at least 6 characters.</div>'+pwf('Confirm password','pw2','autocomplete="new-password"');

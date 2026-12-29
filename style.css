@@ -343,3 +343,13 @@ main:has(.dgrid){max-width:1480px;padding:0 24px}
 .dmeta .chip svg{width:14px;height:14px;vertical-align:-2px}
 .dmeta .rate{height:22px}
 .doc .dn h4,.doc .dn h4.long{line-height:22px}
+
+/* v1.19: sticky top navigation and scroll-to-top button */
+html{scroll-padding-top:calc(var(--navh,0px) + var(--tabh,0px) + 8px)}
+header{position:sticky;top:0;z-index:10;padding-top:calc(12px + env(safe-area-inset-top))}
+#app>.tabs{position:sticky;top:var(--navh,0px);z-index:9;background:var(--bg);margin:0 -14px 14px;padding:8px 14px}
+#toast{z-index:12}
+#totop{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:11;width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:#0760d1;color:#fff;box-shadow:0 6px 18px -4px #020b2499;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;cursor:pointer}
+#totop.show{opacity:1;visibility:visible;transform:none}
+body.authing #totop{display:none}
+@media(prefers-reduced-motion:reduce){#totop{transition:none}}
